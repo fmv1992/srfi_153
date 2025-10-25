@@ -60,7 +60,7 @@ deps:
 	$(AKKU) install
 
 check: deps
-	$(AKKU) exec -- $(SCHEME) --script $(ROOT_DIR)/tests/test-srfi-153.sps
+	$(AKKU_RUN) --script $(ROOT_DIR)/tests/test-srfi-153.sps
 
 test: test_local test_docker
 
@@ -68,7 +68,7 @@ test_local:
 	$(AKKU_RUN) --script $(ROOT_DIR)/tests/test-srfi-153.sps
 
 test_docker:
-	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && akku exec -- chezscheme --script tests/test-srfi-153.sps'"'"' make run
+	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && $(AKKU_RUN) --script tests/test-srfi-153.sps'"'"' make run
 
 format: format_yaml format_json
 
