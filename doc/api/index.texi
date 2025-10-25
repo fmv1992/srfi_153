@@ -9,8 +9,8 @@ The following is the list of modules provided by this library.
 
 @c %start of fragment
 
-@node mini
-@section (mini)
+@node srfi-153
+@section (srfi-153)
 
 @c %start of fragment
 
@@ -24,70 +24,9 @@ The following is the list of modules provided by this library.
 @c %start of fragment
 
 @deffn Procedure hello whom
-Return a friendly greeting.
-
-@end deffn
-
-
-@c %end of fragment
-
-@c %start of fragment
-
-@deffn Procedure make-widget a b
 Undocumented procedure.
 
 @end deffn
-
-
-@c %end of fragment
-
-@c %start of fragment
-
-@deffn Procedure widget-name obj
-Undocumented procedure.
-
-@end deffn
-
-
-@c %end of fragment
-
-@c %start of fragment
-
-@deffn Procedure widget-size obj
-Undocumented procedure.
-
-@end deffn
-
-
-@c %end of fragment
-
-@c %start of fragment
-
-@deffn Procedure widget? obj
-Undocumented procedure.
-
-@end deffn
-
-
-@c %end of fragment
-
-@c %end of fragment
-
-@c %start of fragment
-
-@subsection Record Types
-
-@c %start of fragment
-
-@deftp {Record type} widget 
-This record type has the following fields:
-
-@itemize 
-@item
-@code{name}@item
-@code{size}@end itemize
-
-@end deftp
 
 
 @c %end of fragment

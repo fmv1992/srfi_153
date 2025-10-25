@@ -139,10 +139,7 @@ format_scheme:
 # --- Documentá --------------------------------------------------------------
 
 documenta:
-	set -x ; GUILE_LOAD_PATH="$(ROOT_DIR)/srfi_153:$(ROOT_DIR)/srfi_153/.akku/lib:$(ROOT_DIR):$${GUILE_LOAD_PATH}" \
-	GUILE_LOAD_COMPILED_PATH="$(ROOT_DIR)/srfi_153/.akku/lib:$${GUILE_LOAD_COMPILED_PATH}" \
-	LANG="$${LANG:-C.UTF-8}" \
-	documenta api "$(ROOT_DIR)/srfi_153/srfi-153.sls" --destination "$(ROOT_DIR)/doc/api"
+	 documenta api "$(ROOT_DIR)/srfi_153/srfi-153.scm" --destination "$(ROOT_DIR)/doc/api"
 
 #  --- }}}
 
