@@ -12,7 +12,10 @@
 
 (test-begin "oset")
 (test-equal 1
-            (begin 1)
+            (begin
+              (1)
+              (2)
+              )
             )
 (test-end)
 
