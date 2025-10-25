@@ -9,3 +9,7 @@
 
 (define (hello whom)
   (string-append "Hello " whom "!")))
+
+(define define-record-type 'oset)
+
+; vim: set filetype=scheme fileformat=unix nowrap spell spelllang=en,cdenglish01:

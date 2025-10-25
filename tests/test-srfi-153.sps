@@ -10,4 +10,10 @@
 (test-equal "Hello World!" (hello "World"))
 (test-end)
 
+(test-begin "oset")
+(test-equal 1
+            (begin 1)
+            )
+(test-end)
+
 (exit (if (zero? (test-runner-fail-count (test-runner-get))) 0 1))
