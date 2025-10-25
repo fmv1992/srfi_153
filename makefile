@@ -26,8 +26,8 @@ ifndef DOCKER_RUN_CMD
 endif
 
 SCHEME ?= chezscheme
-AKKU ?= akku
-AKKU_RUN ?= .akku/env $(SCHEME)
+AKKU ?= cd ./srfi_153 && akku
+AKKU_RUN ?= cd ./srfi_153 && .akku/env $(SCHEME)
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
@@ -63,12 +63,12 @@ deps:
 	$(AKKU) install
 
 check: deps
-	$(AKKU_RUN) --script $(ROOT_DIR)/tests/test-srfi-153.sps
+	$(AKKU_RUN) --script $(ROOT_DIR)/srfi_153/tests/test-srfi-153.sps
 
 test: test_local test_docker
 
 test_local:
-	find $(ROOT_DIR)/tests -type f -iname '*.sps' -print0 \
+	find $(ROOT_DIR)/srfi_153/tests -type f -iname '*.sps' -print0 \
         | parallel \
             --no-run-if-empty \
             --no-run-if-empty \
@@ -86,7 +86,7 @@ test_local:
             '
 
 test_docker:
-	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && $(AKKU_RUN) --script tests/test-srfi-153.sps'"'"' ' make run
+	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && $(AKKU_RUN) --script srfi_153/tests/test-srfi-153.sps'"'"' ' make run
 
 format: format_yaml format_json format_scheme
 
