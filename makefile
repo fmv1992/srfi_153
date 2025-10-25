@@ -86,14 +86,44 @@ test_local:
             '
 
 test_docker:
-	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && $(AKKU_RUN) --script tests/test-srfi-153.sps'"'"' make run
+	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && $(AKKU_RUN) --script tests/test-srfi-153.sps'"'"' ' make run
 
-format: format_yaml format_json
+format: format_yaml format_json format_scheme
 
 format_yaml:
 	find $(ROOT_DIR) \( -iname '*.yml' -o -iname '*.yaml' -o -iname '.yamlfmt' \) -type f -print0 | xargs -0 -n 100 -- yamlfmt
 
 format_json:
 	find . -iname '*.json' -print0 | parallel --null --max-args 1 -- 'python3 -m json.tool --sort-keys {} | sponge {}'
+
+format_scheme:
+	find . -type f \( -iname '*.scm' -o -iname '*.ss' -o -iname '*.sls' -o -iname '*.sps' -o -iname '*.sch' -o -iname '*.rkt' \) -print0 \
+        | grep --null --null-data --extended-regexp --invert-match 'akku' \
+        | parallel \
+            --no-run-if-empty \
+            --null \
+            --group \
+            --keep-order \
+            --jobs $$(nproc) \
+            --max-args 1 \
+            -- \
+            ' \
+            cljfmt fix \
+                --align-form-columns=false \
+                --align-map-columns=false \
+                --ansi=true \
+                --indentation=true \
+                --indent-line-comments=false \
+                --insert-missing-whitespace=true \
+                --parallel=false \
+                --remove-consecutive-blank-lines=true \
+                --remove-multiple-non-indenting-spaces=false \
+                --remove-surrounding-whitespace=true \
+                --remove-trailing-whitespace=true \
+                --sort-ns-references=false \
+                --split-keypairs-over-multiple-lines=false \
+                --function-arguments-indentation=community \
+                {} \
+            '
 
 #  --- }}}
