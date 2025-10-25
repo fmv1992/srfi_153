@@ -138,25 +138,16 @@ format_scheme:
 
 # --- Documentá --------------------------------------------------------------
 
-# Location helpers
-GUILE_SRC_DIR       := $(ROOT_DIR)/srfi_153
-AKKU_LIB_DIR        := $(GUILE_SRC_DIR)/.akku/lib
-DOCUMENTA_WRAPPER   := $(GUILE_SRC_DIR)/guile-srfi-153.scm
 DOCUMENTA_DEST      := $(ROOT_DIR)/doc/api
+MINI_DIR            := $(ROOT_DIR)/mini
 
-.PHONY: documenta documenta-clean
-
-documenta:
-	mkdir -p "$(DOCUMENTA_DEST)"
-	# Make Guile see your sources + vendored Akku deps
-	env GUILE_LOAD_PATH="$(GUILE_SRC_DIR):$(AKKU_LIB_DIR):$(ROOT_DIR):$${GUILE_LOAD_PATH}" \
-	 GUILE_LOAD_COMPILED_PATH="$(AKKU_LIB_DIR):$${GUILE_LOAD_COMPILED_PATH}" \
+.PHONY: documenta-demo
+documenta-demo:
+	@mkdir -p "$(DOCUMENTA_DEST)"
+	@GUILE_LOAD_PATH="$(ROOT_DIR):$(MINI_DIR):$${GUILE_LOAD_PATH}" \
 	 LANG="$${LANG:-C.UTF-8}" \
-	  documenta api "$(DOCUMENTA_WRAPPER)" --destination "$(DOCUMENTA_DEST)"
-	echo "✓ API docs written to $(DOCUMENTA_DEST)"
-
-documenta-clean:
-	@rm -rf "$(DOCUMENTA_DEST)"
+	 documenta api "$(MINI_DIR)/mini.scm" --destination "$(DOCUMENTA_DEST)"
+	@echo "✓ API docs written to $(DOCUMENTA_DEST)"
 
 #  --- }}}
 
