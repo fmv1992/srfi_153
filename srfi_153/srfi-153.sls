@@ -1,13 +1,11 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
 ;; Copyright (c) 2025 Guy Q. Schemer
 ;; SPDX-License-Identifier: MIT
-#!r6rs
 
 (library (srfi-153)
          (export hello)
-         (import (rnrs))
-         (include "")
-         )
+         (import (rnrs (6)) (rnrs include (6)))
+         (include "hello.sls"))
 
 (define-record-type oset)
 

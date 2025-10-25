@@ -59,6 +59,7 @@ build:
 
 deps:
 	$(AKKU) update
+	$(AKKU) add chez-srfi
 	$(AKKU) lock
 	$(AKKU) install
 
