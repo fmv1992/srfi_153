@@ -4,6 +4,8 @@
 ;; SPDX-License-Identifier: MIT
 #!r6rs
 
-(import (rnrs (6)) (srfi :64) (srfi-153))
+(import (rnrs (6)) (srfi :128) (srfi :64) (srfi-153))
 
-(make-oset)
+; (define comparator creal (make-comparator real? = < (lambda (x) (exact (floor (abs x))))))
+
+; (make-oset comparator 1 2)

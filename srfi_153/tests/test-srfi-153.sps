@@ -18,3 +18,5 @@
 (test-end)
 
 (exit (if (zero? (test-runner-fail-count (test-runner-get))) 0 1))
+
+;; ???: assert `(import (rnrs (6)) (srfi :153)` fails.
