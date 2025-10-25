@@ -149,10 +149,10 @@ DOCUMENTA_DEST      := $(ROOT_DIR)/doc/api
 documenta:
 	mkdir -p "$(DOCUMENTA_DEST)"
 	# Make Guile see your sources + vendored Akku deps
-	GUILE_LOAD_PATH="$(GUILE_SRC_DIR):$(AKKU_LIB_DIR):$(ROOT_DIR):$${GUILE_LOAD_PATH}" \
+	env GUILE_LOAD_PATH="$(GUILE_SRC_DIR):$(AKKU_LIB_DIR):$(ROOT_DIR):$${GUILE_LOAD_PATH}" \
 	 GUILE_LOAD_COMPILED_PATH="$(AKKU_LIB_DIR):$${GUILE_LOAD_COMPILED_PATH}" \
 	 LANG="$${LANG:-C.UTF-8}" \
-	 documenta api "$(DOCUMENTA_WRAPPER)" --destination "$(DOCUMENTA_DEST)"
+	  documenta api "$(DOCUMENTA_WRAPPER)" --destination "$(DOCUMENTA_DEST)"
 	echo "✓ API docs written to $(DOCUMENTA_DEST)"
 
 documenta-clean:
