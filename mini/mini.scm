@@ -1,17 +1,17 @@
-;; minimal Guile module for Documentá smoke test
-(define-module (mini)
-  #:use-module (srfi srfi-9)   ;; <-- add this
-  #:export (hello
-            <widget> make-widget widget?
-            widget-name widget-size))
+;; -*- mode: scheme; coding: utf-8 -*-
+#!r6rs
+(library (mini)
+  (export hello
+          ;; R6RS record API
+          widget make-widget widget? widget-name widget-size)
+  (import (rnrs (6)))
 
-;; SRFI-9 record type
-(define-record-type <widget>
-  (make-widget name size)
-  widget?
-  (name widget-name)
-  (size widget-size))
+  ;; R6RS record definition
+  (define-record-type (widget make-widget widget?)
+    (fields
+      (immutable name widget-name)
+      (immutable size widget-size)))
 
-(define (hello whom)
-  "Return a friendly greeting."
-  (string-append "Hello " whom "!"))
+  (define (hello whom)
+    "Return a friendly greeting."
+    (string-append "Hello " whom "!")))
