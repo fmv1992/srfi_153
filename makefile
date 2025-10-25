@@ -27,7 +27,7 @@ endif
 
 SCHEME ?= chezscheme
 AKKU ?= akku
-AKKU_RUN ?= source .akku/env && $(SCHEME)
+AKKU_RUN ?= .akku/env $(SCHEME)
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
@@ -51,6 +51,9 @@ run:
         srfi_153 \
         $(DOCKER_RUN_CMD)
 
+shell:
+	$(AKKU_RUN)
+
 build:
 	$(DOCKER_COMPOSE_CMD) --file $(DOCKER_COMPOSE_FILE) build $(DOCKER_BUILD_ARGS)
 
@@ -65,7 +68,22 @@ check: deps
 test: test_local test_docker
 
 test_local:
-	$(AKKU_RUN) --script $(ROOT_DIR)/tests/test-srfi-153.sps
+	find $(ROOT_DIR)/tests -type f -iname '*.sps' -print0 \
+        | parallel \
+            --no-run-if-empty \
+            --no-run-if-empty \
+            --null \
+            --group \
+            --keep-order \
+            --halt never \
+            --jobs $$(nproc) \
+            --max-args 1 \
+            -- \
+            ' echo "-------------------------------------------------------------------------------" ; \
+              echo {} ; \
+            $(AKKU_RUN) --script {} 2>&1 ; \
+            echo "-------------------------------------------------------------------------------" ; \
+            '
 
 test_docker:
 	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && $(AKKU_RUN) --script tests/test-srfi-153.sps'"'"' make run
