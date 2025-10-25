@@ -138,16 +138,11 @@ format_scheme:
 
 # --- Documentá --------------------------------------------------------------
 
-DOCUMENTA_DEST      := $(ROOT_DIR)/doc/api
-MINI_DIR            := $(ROOT_DIR)/mini
-
-.PHONY: documenta-demo
-documenta-demo:
-	@mkdir -p "$(DOCUMENTA_DEST)"
-	@GUILE_LOAD_PATH="$(ROOT_DIR):$(MINI_DIR):$${GUILE_LOAD_PATH}" \
-	 LANG="$${LANG:-C.UTF-8}" \
-	 documenta api "$(MINI_DIR)/mini.scm" --destination "$(DOCUMENTA_DEST)"
-	@echo "✓ API docs written to $(DOCUMENTA_DEST)"
+documenta:
+	set -x ; GUILE_LOAD_PATH="$(ROOT_DIR)/srfi_153:$(ROOT_DIR)/srfi_153/.akku/lib:$(ROOT_DIR):$${GUILE_LOAD_PATH}" \
+	GUILE_LOAD_COMPILED_PATH="$(ROOT_DIR)/srfi_153/.akku/lib:$${GUILE_LOAD_COMPILED_PATH}" \
+	LANG="$${LANG:-C.UTF-8}" \
+	documenta api "$(ROOT_DIR)/srfi_153/srfi-153.sls" --destination "$(ROOT_DIR)/doc/api"
 
 #  --- }}}
 
