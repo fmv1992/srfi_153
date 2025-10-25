@@ -26,7 +26,8 @@ ifndef DOCKER_RUN_CMD
 endif
 
 SCHEME ?= chezscheme
-AKKU   ?= akku
+AKKU ?= akku
+AKKU_RUN ?= source .akku/env && $(SCHEME)
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
@@ -63,8 +64,8 @@ check: deps
 
 test: test_local test_docker
 
-test_local: deps
-	$(SCHEME) --script $(ROOT_DIR)/tests/test-srfi-153.sps
+test_local:
+	$(AKKU_RUN) --script $(ROOT_DIR)/tests/test-srfi-153.sps
 
 test_docker:
 	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && akku exec -- chezscheme --script tests/test-srfi-153.sps'"'"' make run
