@@ -139,7 +139,7 @@ format_scheme:
 # --- Documentá --------------------------------------------------------------
 
 documenta:
-	 documenta api "$(ROOT_DIR)/srfi_153/srfi-153.scm" --destination "$(ROOT_DIR)/doc/api"
+	cd ./srfi_153 && .akku/env documenta api "$(ROOT_DIR)/srfi_153/srfi-153.scm" --destination "$(ROOT_DIR)/doc/api"
 
 #  --- }}}
 
