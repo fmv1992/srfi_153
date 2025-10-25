@@ -4,5 +4,5 @@
          (export hello)
          (import (rnrs (6)) (only (chezscheme) include)) ; not (rnrs include)
          (include "hello.sls") ; plain forms (no #!r6rs)
-         ; (include "oset.scm")
+  ; (include "oset.scm")
          )
