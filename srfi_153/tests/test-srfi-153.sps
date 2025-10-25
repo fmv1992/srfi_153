@@ -4,7 +4,7 @@
 ;; SPDX-License-Identifier: MIT
 #!r6rs
 
-(import (rnrs (6)) (srfi :64 testing) (srfi-153))
+(import (rnrs (6)) (srfi :64) (srfi-153))
 
 (test-begin "hello")
 (test-equal "Hello World!" (hello "World"))
