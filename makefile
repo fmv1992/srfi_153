@@ -31,6 +31,7 @@ AKKU_RUN ?= cd ./srfi_153 && .akku/env $(SCHEME)
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
+# Core actions. --- {{{
 
 all: dev check build test format
 
@@ -132,3 +133,33 @@ format_scheme:
             '
 
 #  --- }}}
+
+# `documenta` actions. --- {{{
+
+# --- Documentá --------------------------------------------------------------
+
+# Location helpers
+GUILE_SRC_DIR       := $(ROOT_DIR)/srfi_153
+AKKU_LIB_DIR        := $(GUILE_SRC_DIR)/.akku/lib
+DOCUMENTA_WRAPPER   := $(GUILE_SRC_DIR)/guile-srfi-153.scm
+DOCUMENTA_DEST      := $(ROOT_DIR)/doc/api
+
+.PHONY: documenta documenta-clean
+
+documenta:
+	mkdir -p "$(DOCUMENTA_DEST)"
+	# Make Guile see your sources + vendored Akku deps
+	GUILE_LOAD_PATH="$(GUILE_SRC_DIR):$(AKKU_LIB_DIR):$(ROOT_DIR):$${GUILE_LOAD_PATH}" \
+	 GUILE_LOAD_COMPILED_PATH="$(AKKU_LIB_DIR):$${GUILE_LOAD_COMPILED_PATH}" \
+	 LANG="$${LANG:-C.UTF-8}" \
+	 documenta api "$(DOCUMENTA_WRAPPER)" --destination "$(DOCUMENTA_DEST)"
+	echo "✓ API docs written to $(DOCUMENTA_DEST)"
+
+documenta-clean:
+	@rm -rf "$(DOCUMENTA_DEST)"
+
+#  --- }}}
+
+.FORCE:
+
+# vim: set filetype=make fileformat=unix nowrap spell spelllang=en,cdenglish01: 
