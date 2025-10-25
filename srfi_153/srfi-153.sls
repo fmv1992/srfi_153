@@ -1,12 +1,8 @@
 ;; -*- mode: scheme; coding: utf-8 -*-
-;; Copyright (c) 2025 Guy Q. Schemer
-;; SPDX-License-Identifier: MIT
-
+#!r6rs
 (library (srfi-153)
-         (export hello)
-         (import (rnrs (6)) (rnrs include (6)))
-         (include "hello.sls"))
-
-(define-record-type oset)
-
-;; vim: set filetype=scheme fileformat=unix nowrap spell spelllang=en,cdenglish01:
+         (export hello) ; re-exports imported binding
+         (import (rnrs (6))
+                 (srfi-153 hello) ; provides hello
+;         (srfi-153 private oset)
+                 ))
