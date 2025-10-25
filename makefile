@@ -25,7 +25,13 @@ ifndef DOCKER_RUN_CMD
     DOCKER_RUN_CMD := /usr/bin/dumb-init -- bash
 endif
 
-# Section. --- {{{
+SCHEME ?= chezscheme
+AKKU ?= akku
+
+export CHEZSCHEMELIBDIRS := $(ROOT_DIR):$(ROOT_DIR)/lib
+
+.PHONY: all dev up down run shell build deps check test format format_yaml format_json
+
 
 all: dev check build test format
 
@@ -46,15 +52,22 @@ run:
         srfi_153 \
         $(DOCKER_RUN_CMD)
 
-shell:
-
 build:
 	$(DOCKER_COMPOSE_CMD) --file $(DOCKER_COMPOSE_FILE) build $(DOCKER_BUILD_ARGS)
 
-check:
+deps:
+	$(AKKU) lock
+	$(AKKU) install
 
-test:
-	DOCKER_RUN_CMD='bash -c '"'"'bash -xv ./other/tests/test.sh'"'" make run
+check: deps
+
+test: test_local test_docker
+
+test_local:
+	$(SCHEME) --script $(ROOT_DIR)/tests/test-srfi-153.sps
+
+test_docker:
+	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; ./other/tests/test.sh'"'"' make run
 
 format: format_yaml format_json
 
