@@ -15,7 +15,7 @@
 (test-end)
 
 (test-begin "oset")
-(test-assert (#t))
+(test-assert #t)
 (test-equal 1
             (begin
              1))
