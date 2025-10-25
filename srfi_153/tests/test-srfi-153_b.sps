@@ -6,6 +6,6 @@
 
 (import (rnrs (6)) (srfi :128) (srfi :64) (srfi-153))
 
-; (define comparator creal (make-comparator real? = < (lambda (x) (exact (floor (abs x))))))
+(define creal (make-comparator real? = < (lambda (x) (exact (floor (abs x))))))
 
-; (make-oset comparator 1 2)
+(make-oset creal '(1 2))

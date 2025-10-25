@@ -5,4 +5,6 @@
 (define-record-type oset
   (fields comparator κατάλογος))
 
+; (define make-oset (comparator, rest) 1)
+
 ;; vim: set filetype=scheme fileformat=unix nowrap spell spelllang=en,cdenglish01:
