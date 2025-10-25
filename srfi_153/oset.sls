@@ -13,6 +13,4 @@
       [(=? (oset-comparator oset) (car listt) element) #t]
       [else (loop (cdr listt))])))
 
-; make-oset
-
 ;; vim: set filetype=scheme fileformat=unix nowrap spell spelllang=en,cdenglish01:
