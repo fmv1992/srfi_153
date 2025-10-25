@@ -4,11 +4,11 @@
 #!r6rs
 
 (library (srfi-153)
-  (export hello)
-  (import (rnrs))
+         (export hello)
+         (import (rnrs))
 
-  (define (hello whom)
-    (string-append "Hello " whom "!")))
+         (define (hello whom)
+           (string-append "Hello " whom "!")))
 
 (define define-record-type 'oset)
 
