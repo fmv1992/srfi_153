@@ -4,13 +4,18 @@
 ;; SPDX-License-Identifier: MIT
 #!r6rs
 
-(import (rnrs (6)) (srfi :64) (srfi-153))
+(import (rnrs (6)) (srfi :128) (srfi :64) (srfi-153))
+
+(define creal (make-comparator real? = < (lambda (x) (exact (floor (abs x))))))
+
+(define oset-001 (make-oset creal '(1 2)))
 
 (test-begin "hello")
 (test-equal "Hello World!" (hello "World"))
 (test-end)
 
 (test-begin "oset")
+(test-assert (#t))
 (test-equal 1
             (begin
              1))

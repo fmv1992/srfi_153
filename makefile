@@ -70,6 +70,7 @@ test: test_local test_docker
 
 test_local:
 	find $(ROOT_DIR)/srfi_153/tests -type f -iname '*.sps' -print0 \
+        | sort --zero-terminated \
         | parallel \
             --no-run-if-empty \
             --no-run-if-empty \
@@ -80,10 +81,14 @@ test_local:
             --jobs $$(nproc) \
             --max-args 1 \
             -- \
-            ' echo "-------------------------------------------------------------------------------" ; \
-              echo {} ; \
-            $(AKKU_RUN) --script {} 2>&1 ; \
+            ' \
             echo "-------------------------------------------------------------------------------" ; \
+            echo {} ; \
+            $(AKKU_RUN) --script {} 2>&1 ; \
+            exit_code="$$?" ; \
+            if (( 0 != $$exit_code )); then echo {} ; fi ; \
+            echo "-------------------------------------------------------------------------------" ; \
+            exit "$${exit_code}" \
             '
 
 test_docker:
@@ -98,7 +103,7 @@ format_json:
 	find . -iname '*.json' -print0 | parallel --null --max-args 1 -- 'python3 -m json.tool --sort-keys {} | sponge {}'
 
 format_scheme:
-	find . -type f \( -iname '*.scm' -o -iname '*.ss' -o -iname '*.sls' -o -iname '*.sps' -o -iname '*.sch' -o -iname '*.rkt' \) -print0 \
+	@find . -type f \( -iname '*.scm' -o -iname '*.ss' -o -iname '*.sls' -o -iname '*.sps' -o -iname '*.sch' -o -iname '*.rkt' \) -print0 \
         | grep --null --null-data --extended-regexp --invert-match 'akku' \
         | parallel \
             --no-run-if-empty \
