@@ -2,6 +2,8 @@
 
 <https://srfi.schemers.org/srfi-153/srfi-153.html>
 
+Implementation: <https://github.com/scheme-requests-for-implementation/srfi-153>.
+
 One line summary.
 
 Longer explanation 01.

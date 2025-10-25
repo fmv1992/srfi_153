@@ -26,9 +26,7 @@ ifndef DOCKER_RUN_CMD
 endif
 
 SCHEME ?= chezscheme
-AKKU ?= akku
-
-export CHEZSCHEMELIBDIRS := $(ROOT_DIR):$(ROOT_DIR)/lib
+AKKU   ?= akku
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
@@ -56,18 +54,20 @@ build:
 	$(DOCKER_COMPOSE_CMD) --file $(DOCKER_COMPOSE_FILE) build $(DOCKER_BUILD_ARGS)
 
 deps:
+	$(AKKU) update
 	$(AKKU) lock
 	$(AKKU) install
 
 check: deps
+	$(AKKU) exec -- $(SCHEME) --script $(ROOT_DIR)/tests/test-srfi-153.sps
 
 test: test_local test_docker
 
-test_local:
+test_local: deps
 	$(SCHEME) --script $(ROOT_DIR)/tests/test-srfi-153.sps
 
 test_docker:
-	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; ./other/tests/test.sh'"'"' make run
+	DOCKER_RUN_CMD='bash -lc '"'"'set -euo pipefail; akku update && akku lock && akku install && akku exec -- chezscheme --script tests/test-srfi-153.sps'"'"' make run
 
 format: format_yaml format_json
 
