@@ -6,8 +6,8 @@
 (library (srfi-153)
          (export hello)
          (import (rnrs))
-         (define (hello whom)
-           (string-append "Hello " whom "!")))
+         (include "")
+         )
 
 (define-record-type oset)
 

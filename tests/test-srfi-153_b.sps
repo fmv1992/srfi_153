@@ -6,4 +6,4 @@
 
 (import (rnrs (6)) (srfi :64 testing) (srfi-153))
 
-(make-osett)
+(make-oset)
