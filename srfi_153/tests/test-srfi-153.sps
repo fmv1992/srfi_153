@@ -20,6 +20,17 @@
             (begin
              1))
 
+(test-begin "oset-contains?")
+(test-assert (oset-contains? oset-001 1))
+(test-assert (oset-contains? oset-001 2))
+
+(test-expect-fail 1)
+(test-assert (oset-contains? oset-001 3))
+
+(test-equal 1
+            (begin
+             1))
+
 (test-end)
 
 (exit (if (zero? (test-runner-fail-count (test-runner-get))) 0 1))

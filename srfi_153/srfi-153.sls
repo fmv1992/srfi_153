@@ -13,8 +13,7 @@
 ; oset-adjoin/replace
 ; oset-any
 ; oset-catenate
-; oset-contains
-; oset-count
+          oset-contains?
 ; oset-delete
 ; oset-delete-all
 ; oset-difference
@@ -52,6 +51,6 @@
 ; set
 ; sets
           )
-         (import (rnrs (6)) (only (chezscheme) include)) ; not (rnrs include)
+         (import (rnrs (6)) (only (chezscheme) include) (srfi :128) (srfi :64)) ; not (rnrs include)
          (include "hello.sls") ; plain forms (no #!r6rs)
          (include "oset.sls"))

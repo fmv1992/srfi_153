@@ -3,14 +3,15 @@
 ;; SPDX-License-Identifier: MIT
 
 (define-record-type (oset make-oset oset?)
-  (fields comparator listt))
+  (fields comparator list))
 
 (define (oset-contains? oset element)
-  (let loop ((listt (oset-listt oset)))
+  (let loop ((listt (oset-list oset)))
+    (display listt)
     (cond
-      ((null? listt) #f)
-      (((oset-comparator oset) (car listt) element) #t)
-      (else (loop (cdr listt))))))
+      [(null? listt) #f]
+      [(=? (oset-comparator oset) (car listt) element) #t]
+      [else (loop (cdr listt))])))
 
 ; make-oset
 
