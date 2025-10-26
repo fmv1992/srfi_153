@@ -40,15 +40,11 @@ pwd
 # Temporary workspace.
 bname="$(basename "$0")"
 tmpdir="$(mktemp --directory --tmpdir=/tmp/ "tmp.${bname}.$(date '+%s').XXXXXX")"
-# trap 'rm -rf "$tmpdir"' EXIT INT TERM HUP
+trap 'rm -rf "$tmpdir"' EXIT INT TERM HUP
 
 cd "${tmpdir}"
 cp -rf ${curdir} .
 cd ./srfi_153
-pwd | xclip
-git checkout --force main
-git reset --hard cb0ffdc
-git checkout 929fe84 -- makefile srfi_153/srfi-153.sls
 
 export GUILE_LOAD_PATH="$PWD/srfi_153:$PWD/srfi_153/.akku/lib"
 
