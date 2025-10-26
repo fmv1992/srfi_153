@@ -23,8 +23,8 @@ The following is the list of modules provided by this library.
 
 @c %start of fragment
 
-@deffn Procedure hello whom
-hello
+@deffn Procedure hello a
+Undocumented procedure.
 
 @end deffn
 

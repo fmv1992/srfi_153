@@ -40,41 +40,24 @@ pwd
 # Temporary workspace.
 bname="$(basename "$0")"
 tmpdir="$(mktemp --directory --tmpdir=/tmp/ "tmp.${bname}.$(date '+%s').XXXXXX")"
-# trap 'rm -rf "$tmpdir"' EXIT INT TERM HUP
+trap 'rm -rf "$tmpdir"' EXIT INT TERM HUP
 
 cd "${tmpdir}"
 cp -rf ${curdir} .
 cd ./srfi_153
-pwd | xclip
 
 export GUILE_LOAD_PATH="$PWD/srfi_153:$PWD/srfi_153/.akku/lib"
 export GUILE_LOAD_COMPILED_PATH="$PWD/srfi_153/.akku/lib"
-# export LANG="${LANG:-C.UTF-8}"
+export LANG="${LANG:-C.UTF-8}"
 
-# ln -sf srfi-128.guile.sls srfi_153/.akku/lib/srfi/:128.sls
-# ln -sf srfi-64.guile.sls srfi_153/.akku/lib/srfi/:64.sls
-# ln -sf srfi-153.sls srfi_153/srfi-153.scm
+ln -sf srfi-128.guile.sls srfi_153/.akku/lib/srfi/:128.sls
+ln -sf srfi-64.guile.sls srfi_153/.akku/lib/srfi/:64.sls
+ln -sf srfi-153.sls srfi_153/srfi-153.scm
 
-# cat > srfi_153/.akku/lib/srfi/srfi-128.scm << 'EOF'
-# (define-module (srfi srfi-128))
-# (eval-when (expand load eval)
-#   (module-use! (current-module) (resolve-interface '(srfi :128))))
-# EOF
-#
-# cat > srfi_153/.akku/lib/srfi/srfi-64.scm << 'EOF'
-# (define-module (srfi srfi-64))
-# (eval-when (expand load eval)
-#   (module-use! (current-module) (resolve-interface '(srfi :64))))
-# EOF
+documenta api "$PWD/srfi_153/srfi-153.scm" --destination "$PWD/doc/api"
 
-# documenta api "$PWD/srfi_153/srfi-153.scm" --destination "$PWD/doc/api"
-cp "$PWD/srfi_153/oset.sls" "$PWD/srfi_153/oset.scm"
-documenta api "$PWD/srfi_153/oset.sls" --destination "$PWD/doc/api"
-
-doc_file="$(readlink --canonicalize './doc/api')"
+doc_file="$(readlink --canonicalize './doc/api/index.html')"
 cd "${curdir}"
-rm -rf ./doc/api &> /dev/null || true
-cp -rf "${doc_file}" ./doc/api
-texi2any --html --no-split -o doc/api/index.html doc/api/index.texi
+cp "${doc_file}" ./doc/api
 
 # vim: set filetype=sh fileformat=unix nowrap:
