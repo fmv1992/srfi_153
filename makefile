@@ -139,10 +139,11 @@ format_scheme:
 # --- Documentá --------------------------------------------------------------
 
 documenta:
-	set -x ; export GUILE_LOAD_PATH="$(ROOT_DIR)/srfi_153:$(ROOT_DIR)/srfi_153/.akku/lib:$(ROOT_DIR):$${GUILE_LOAD_PATH}:$$PWD/srfi_153/.akku/lib" ; \
-	export GUILE_LOAD_COMPILED_PATH="$(ROOT_DIR)/srfi_153/.akku/lib:$${GUILE_LOAD_COMPILED_PATH}" ; \
-	export LANG="$${LANG:-C.UTF-8}" ; \
-	cd ./srfi_153 && .akku/env documenta api "$(ROOT_DIR)/srfi_153/srfi-153.scm" --destination "$(ROOT_DIR)/doc/api"
+	set -x ; GUILE_LOAD_PATH="$(ROOT_DIR)/srfi_153:$(ROOT_DIR)/srfi_153/.akku/lib" \
+	 GUILE_LOAD_COMPILED_PATH="$(ROOT_DIR)/srfi_153/.akku/lib" \
+	 LANG="$${LANG:-C.UTF-8}" \
+	 documenta api "$(ROOT_DIR)/srfi_153/srfi-153.sls" --destination "$(ROOT_DIR)/doc/api"
+	@echo "✓ API docs written to $(ROOT_DIR)/doc/api"
 
 #  --- }}}
 
