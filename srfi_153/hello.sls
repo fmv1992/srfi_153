@@ -3,4 +3,5 @@
 ;; SPDX-License-Identifier: MIT
 
 (define (hello whom)
+  "This is hello's docstring."
   (string-append "Hello " whom "!"))
