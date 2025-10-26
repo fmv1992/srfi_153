@@ -13,6 +13,9 @@
 # Halt on error.
 set -Eeuo pipefail
 
+echo "This is not implemented anymore." >&2
+exit 1
+
 # Go to execution directory.
 cd "$(dirname $(readlink -f "${0}"))"
 cd "$(git rev-parse --show-toplevel)"

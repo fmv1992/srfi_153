@@ -31,6 +31,7 @@ AKKU_RUN ?= cd ./srfi_153 && .akku/env $(SCHEME)
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
+# Core actions. --- {{{
 
 all: dev check build test format
 
@@ -132,3 +133,14 @@ format_scheme:
             '
 
 #  --- }}}
+
+# Documentation actions. --- {{{
+
+documenta:
+	exit 1
+
+#  --- }}}
+
+.FORCE:
+
+# vim: set filetype=make fileformat=unix nowrap spell spelllang=en,cdenglish01: 
