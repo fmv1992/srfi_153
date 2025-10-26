@@ -34,25 +34,6 @@ EOF
 
 eval "$(docopts -A args -h "$USAGE" : "$@")"
 
-input_="${args['--input']}"
-output_="${args['--output']}"
-
-exit_code=0
-
-if [[ ! -f ${input_} ]]; then
-    echo "Input file «${input_}» does not exist." >&2
-    exit_code=1
-fi
-
-if [[ -e $output_ ]]; then
-    echo "I will not overbite the output file: «${output_}»." >&2
-    exit_code=1
-fi
-
-if [[ ${exit_code} != '0' ]]; then
-    exit $exit_code
-fi
-
 curdir="$(pwd)"
 pwd
 
@@ -64,10 +45,21 @@ tmpdir="$(mktemp --directory --tmpdir=/tmp/ "tmp.${bname}.$(date '+%s').XXXXXX")
 cd "${tmpdir}"
 cp -rf ${curdir} .
 cd ./srfi_153
-git checkout main
+pwd | xclip
+git checkout --force main
 git reset --hard cb0ffdc
 git checkout 929fe84 -- makefile srfi_153/srfi-153.scm
-make
+
+export GUILE_LOAD_PATH="$PWD/srfi_153:$PWD/srfi_153/.akku/lib"
+export GUILE_LOAD_COMPILED_PATH="$PWD/srfi_153/.akku/lib"
+export LANG="${LANG:-C.UTF-8}"
+
+ln -sf srfi-128.guile.sls srfi_153/.akku/lib/srfi/:128.sls
+ln -sf srfi-64.guile.sls srfi_153/.akku/lib/srfi/:64.sls
+# ln -sf srfi-128.guile.sls srfi_153/.akku/lib/srfi/:128.sls
+# ln -sf srfi-153.sls srfi_153/srfi-153.scm
+
+documenta api "$PWD/srfi_153/srfi-153.scm" --destination "$PWD/doc/api"
 
 # ```
 # doc/api/index.html
