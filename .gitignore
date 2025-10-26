@@ -25,7 +25,7 @@
 # !*.txt
 !*.vim
 
-!other/bin
+!other/bin/document
 
 # Lisp specific files and patterns. --- {{{
 
