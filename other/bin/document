@@ -66,6 +66,8 @@ cp -rf ${curdir} .
 cd ./srfi_153
 git checkout main
 git reset --hard cb0ffdc
+git checkout 929fe84 -- makefile srfi_153/srfi-153.scm
+make
 
 # ```
 # doc/api/index.html
