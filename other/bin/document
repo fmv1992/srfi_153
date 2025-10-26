@@ -1,0 +1,515 @@
+#!/usr/bin/env bash
+#
+# # History:
+#
+# * 2025-10-06: `commit_dba566c`: before changing to `docopts`.
+#
+# * 2025-10-08: `commit_f1a808f`: changed to `docopts`.
+#
+# * * *
+#
+# Google style guide: <https://google.github.io/styleguide/shellguide.html>.
+
+# Halt on error.
+set -Eeuo pipefail
+
+# Go to execution directory.
+cd "$(dirname $(readlink -f "${0}"))"
+cd "$(git rev-parse --show-toplevel)"
+[[ -d ./.git ]]
+
+function ensure_has_docopts() {
+    if ! command -V docopts &> /dev/null; then
+        echo 'This script uses `docopts` to parse the CLI, and `docopts` was not found.' >&2
+        exit 1
+    fi
+}
+
+ensure_has_docopts
+
+read -r -d '' USAGE << 'EOF' || true
+Usage:
+  document
+EOF
+
+eval "$(docopts -A args -h "$USAGE" : "$@")"
+
+input_="${args['--input']}"
+output_="${args['--output']}"
+
+exit_code=0
+
+if [[ ! -f ${input_} ]]; then
+    echo "Input file «${input_}» does not exist." >&2
+    exit_code=1
+fi
+
+if [[ -e $output_ ]]; then
+    echo "I will not overbite the output file: «${output_}»." >&2
+    exit_code=1
+fi
+
+if [[ ${exit_code} != '0' ]]; then
+    exit $exit_code
+fi
+
+curdir="$(pwd)"
+pwd
+
+# Temporary workspace.
+bname="$(basename "$0")"
+tmpdir="$(mktemp --directory --tmpdir=/tmp/ "tmp.${bname}.$(date '+%s').XXXXXX")"
+# trap 'rm -rf "$tmpdir"' EXIT INT TERM HUP
+
+cd "${tmpdir}"
+cp -rf ${curdir} .
+cd ./srfi_153
+git checkout main
+git reset --hard cb0ffdc
+
+# ```
+# doc/api/index.html
+# doc/api/index.texi
+# makefile
+# mini/mini.scm
+# readme.md
+# srfi_153/srfi-153.scm
+# srfi_153/srfi-153.sls
+# ```
+
+# ```
+# diff --git a/doc/api/index.html b/doc/api/index.html
+# new file mode 100644
+# index 0000000..a425814
+# --- /dev/null
+# +++ b/doc/api/index.html
+# @@ -0,0 +1,133 @@
+# +<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+# +<html>
+# +<!-- Created by GNU Texinfo 6.7, http://www.gnu.org/software/texinfo/ -->
+# +<head>
+# +<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+# +<title>Untitled Document</title>
+# +
+# +<meta name="description" content="Untitled Document">
+# +<meta name="keywords" content="Untitled Document">
+# +<meta name="resource-type" content="document">
+# +<meta name="distribution" content="global">
+# +<meta name="Generator" content="texi2any">
+# +<link href="#API" rel="start" title="API">
+# +<style type="text/css">
+# +<!--
+# +a.summary-letter {text-decoration: none}
+# +blockquote.indentedblock {margin-right: 0em}
+# +div.display {margin-left: 3.2em}
+# +div.example {margin-left: 3.2em}
+# +div.lisp {margin-left: 3.2em}
+# +kbd {font-style: oblique}
+# +pre.display {font-family: inherit}
+# +pre.format {font-family: inherit}
+# +pre.menu-comment {font-family: serif}
+# +pre.menu-preformatted {font-family: serif}
+# +span.nolinebreak {white-space: nowrap}
+# +span.roman {font-family: initial; font-weight: normal}
+# +span.sansserif {font-family: sans-serif; font-weight: normal}
+# +ul.no-bullet {list-style: none}
+# +-->
+# +</style>
+# +
+# +
+# +</head>
+# +
+# +<body lang="en">
+# +
+# +<span id="API"></span><div class="header">
+# +<p>
+# + &nbsp; </p>
+# +</div>
+# +<span id="API-1"></span><h2 class="chapter">1 API</h2>
+# +<p>The following is the list of modules provided by this library.
+# +</p>
+# +
+# +
+# +<table class="menu" border="0" cellspacing="0">
+# +<tr><td align="left" valign="top">&bull; <a href="#mini" accesskey="1">(mini)</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
+# +</td></tr>
+# +</table>
+# +
+# +<hr>
+# +<span id="mini"></span><div class="header">
+# +<p>
+# +Up: <a href="#API" accesskey="u" rel="up">API</a> &nbsp; </p>
+# +</div>
+# +<span id="g_t_0028mini_0029"></span><h3 class="section">1.1 (mini)</h3>
+# +
+# +
+# +
+# +
+# +
+# +<span id="Procedures"></span><h4 class="subsection">1.1.1 Procedures</h4>
+# +
+# +
+# +<dl>
+# +<dt id="index-hello">Procedure: <strong>hello</strong> <em>whom</em></dt>
+# +<dd><p>Return a friendly greeting.
+# +</p>
+# +</dd></dl>
+# +
+# +
+# +
+# +
+# +<dl>
+# +<dt id="index-make_002dwidget">Procedure: <strong>make-widget</strong> <em>a b</em></dt>
+# +<dd><p>Undocumented procedure.
+# +</p>
+# +</dd></dl>
+# +
+# +
+# +
+# +
+# +<dl>
+# +<dt id="index-widget_002dname">Procedure: <strong>widget-name</strong> <em>obj</em></dt>
+# +<dd><p>Undocumented procedure.
+# +</p>
+# +</dd></dl>
+# +
+# +
+# +
+# +
+# +<dl>
+# +<dt id="index-widget_002dsize">Procedure: <strong>widget-size</strong> <em>obj</em></dt>
+# +<dd><p>Undocumented procedure.
+# +</p>
+# +</dd></dl>
+# +
+# +
+# +
+# +
+# +<dl>
+# +<dt id="index-widget_003f">Procedure: <strong>widget?</strong> <em>obj</em></dt>
+# +<dd><p>Undocumented procedure.
+# +</p>
+# +</dd></dl>
+# +
+# +
+# +
+# +
+# +
+# +<span id="Record-Types"></span><h4 class="subsection">1.1.2 Record Types</h4>
+# +
+# +
+# +<dl>
+# +<dt id="index-widget">Record type: <strong>widget</strong></dt>
+# +<dd><p>This record type has the following fields:
+# +</p>
+# +<ul>
+# +<li> <code>name</code></li><li> <code>size</code></li></ul>
+# +
+# +</dd></dl>
+# +
+# +
+# +
+# +
+# +
+# +<hr>
+# +
+# +
+# +
+# +</body>
+# +</html>
+# diff --git a/doc/api/index.texi b/doc/api/index.texi
+# new file mode 100644
+# index 0000000..6720165
+# --- /dev/null
+# +++ b/doc/api/index.texi
+# @@ -0,0 +1,38 @@
+# +
+# +@c %start of fragment
+# +
+# +@c NOTE: Autogenerated documentation. Do not edit manually.
+# +@node API
+# +@chapter API
+# +The following is the list of modules provided by this library.
+# +
+# +
+# +@c %start of fragment
+# +
+# +@node srfi-153
+# +@section (srfi-153)
+# +
+# +@c %start of fragment
+# +
+# +
+# +@c %end of fragment
+# +
+# +@c %start of fragment
+# +
+# +@subsection Procedures
+# +
+# +@c %start of fragment
+# +
+# +@deffn Procedure hello a
+# +Undocumented procedure.
+# +
+# +@end deffn
+# +
+# +
+# +@c %end of fragment
+# +
+# +@c %end of fragment
+# +
+# +@c %end of fragment
+# +
+# +@c %end of fragment
+# diff --git a/makefile b/makefile
+# index 538e733..4678487 100644
+# --- a/makefile
+# +++ b/makefile
+# @@ -31,6 +31,7 @@ AKKU_RUN ?= cd ./srfi_153 && .akku/env $(SCHEME)
+#
+#  .PHONY: all dev up down run shell build deps check test format format_yaml format_json
+#
+# +# Core actions. --- {{{
+#
+#  all: dev check build test format
+#
+# @@ -132,3 +133,20 @@ format_scheme:
+#              '
+#
+#  #  --- }}}
+# +
+# +# `documenta` actions. --- {{{
+# +
+# +# --- Documentá --------------------------------------------------------------
+# +
+# +documenta:
+# +	set -x ; GUILE_LOAD_PATH="$(ROOT_DIR)/srfi_153:$(ROOT_DIR)/srfi_153/.akku/lib" \
+# +	 GUILE_LOAD_COMPILED_PATH="$(ROOT_DIR)/srfi_153/.akku/lib" \
+# +	 LANG="$${LANG:-C.UTF-8}" \
+# +	 documenta api "$(ROOT_DIR)/srfi_153/srfi-153.sls" --destination "$(ROOT_DIR)/doc/api"
+# +	@echo "✓ API docs written to $(ROOT_DIR)/doc/api"
+# +
+# +#  --- }}}
+# +
+# +.FORCE:
+# +
+# +# vim: set filetype=make fileformat=unix nowrap spell spelllang=en,cdenglish01:
+# diff --git a/mini/mini.scm b/mini/mini.scm
+# new file mode 100644
+# index 0000000..a01445d
+# --- /dev/null
+# +++ b/mini/mini.scm
+# @@ -0,0 +1,17 @@
+# +;; -*- mode: scheme; coding: utf-8 -*-
+# +#!r6rs
+# +(library (mini)
+# +  (export hello
+# +          ;; R6RS record API
+# +          widget make-widget widget? widget-name widget-size)
+# +  (import (rnrs (6)))
+# +
+# +  ;; R6RS record definition
+# +  (define-record-type (widget make-widget widget?)
+# +    (fields
+# +      (immutable name widget-name)
+# +      (immutable size widget-size)))
+# +
+# +  (define (hello whom)
+# +    "Return a friendly greeting."
+# +    (string-append "Hello " whom "!")))
+# diff --git a/readme.md b/readme.md
+# index bcb12d1..b9fb3a3 100644
+# --- a/readme.md
+# +++ b/readme.md
+# @@ -17,3 +17,114 @@ Longer explanation 02.
+#  *   <https://keepachangelog.com/en/1.0.0/>.
+#
+#  *   <https://semver.org/spec/v2.0.0.html>.
+# +
+# +<!--
+# +
+# +heck yes — here’s what was going on and how to make it reproducible every time.
+# +
+# +# What broke
+# +
+# +* Your code and SRFIs are **R6RS libraries**:
+# +
+# +  * e.g. `(import (srfi :128))` lives in files like `srfi-128.guile.sls`.
+# +  * Running Guile **with** `--r6rs` loads those fine (you proved it).
+# +
+# +* **Documentá** doesn’t run Guile in `--r6rs` mode. Inside it, Guile loads things via the **Guile module system** with names like:
+# +
+# +  * `(srfi srfi-128)` → expects a **Guile module**, typically in `srfi/srfi-128.scm` (or compiled).
+# +  * It does **not** look for `srfi-128.guile.sls` nor understand `(srfi :128)` here.
+# +
+# +* Result: Documentá tries `(resolve-interface '(srfi srfi-128))` and fails with:
+# +
+# +  > no code for module (srfi srfi-128)
+# +
+# +# What fixed it
+# +
+# +1. **Point Guile at your code + vendored SRFIs**, same as your working CLI tests:
+# +
+# +   ```
+# +   GUILE_LOAD_PATH=".../srfi_153:.../srfi_153/.akku/lib"
+# +   GUILE_LOAD_COMPILED_PATH=".../srfi_153/.akku/lib"
+# +   ```
+# +
+# +2. Give your R6RS library a **.scm alias** so Guile’s module resolver can find your own lib without `--r6rs`:
+# +
+# +   ```
+# +   ln -sf srfi-153.sls srfi_153/srfi-153.scm
+# +   ```
+# +
+# +3. Create a tiny **shim Guile module** that maps the Guile module name
+# +   `(srfi srfi-128)` → the R6RS library `(srfi :128)`:
+# +
+# +   ```scheme
+# +   ;; srfi_153/.akku/lib/srfi/srfi-128.scm
+# +   (define-module (srfi srfi-128))
+# +   (eval-when (expand load eval)
+# +     (module-use! (current-module)
+# +                  (resolve-interface '(srfi :128))))
+# +   ```
+# +
+# +   (Do the same for other SRFIs you import, e.g. `srfi-64.scm` → `(srfi :64)`.)
+# +
+# +This keeps your code pure R6RS while giving Documentá/Guile’s module loader a module it knows how to load that simply “re-exports” the R6RS library.
+# +
+# +# Why the earlier symlink didn’t help
+# +
+# +* Symlinking `:128.sls` didn’t solve lookup because Documentá’s resolver was asking for **module `(srfi srfi-128)`**, not a file literally named `:128.sls`.
+# +* Guile module lookup wants paths like `srfi/srfi-128.scm` (module syntax), **not** `*.guile.sls` (R6RS syntax).
+# +
+# +# Make it reproducible (drop-in Makefile)
+# +
+# +Add this to your `makefile`:
+# +
+# +```make
+# +# --- Documentá --------------------------------------------------------------
+# +
+# +ROOT := $(shell pwd)
+# +DOC_OUT := $(ROOT)/doc/api
+# +LIB_DIR := $(ROOT)/srfi_153
+# +AKKU_LIB := $(LIB_DIR)/.akku/lib
+# +
+# +# SRFIs your lib imports via R6RS but Documentá will resolve as Guile modules
+# +NEEDED_SRFIS := 128 64
+# +
+# +# Create Guile module shims that re-export R6RS SRFIs
+# +$(AKKU_LIB)/srfi/srfi-%.scm:
+# +	@mkdir -p "$(AKKU_LIB)/srfi"
+# +	@printf '%s\n'                                               \
+# +'(define-module (srfi srfi-$*))'                                 \
+# +'(eval-when (expand load eval)'                                  \
+# +'  (module-use! (current-module)'                                \
+# +'               (resolve-interface '"'"'(srfi :$*)'"'"')))'       \
+# +	| sed 's/\$$*/$*/g' | sed 's/\*//' | sed 's/\$*/$*/' > "$@"
+# +
+# +# Ensure our R6RS library has a .scm alias for module resolver
+# +$(LIB_DIR)/srfi-153.scm: $(LIB_DIR)/srfi-153.sls
+# +	@ln -sf srfi-153.sls "$(LIB_DIR)/srfi-153.scm"
+# +
+# +documenta: $(LIB_DIR)/srfi-153.scm $(NEEDED_SRFIS:%=$(AKKU_LIB)/srfi/srfi-%.scm)
+# +	@mkdir -p "$(DOC_OUT)"
+# +	@GUILE_LOAD_PATH="$(LIB_DIR):$(AKKU_LIB)" \
+# +	 GUILE_LOAD_COMPILED_PATH="$(AKKU_LIB)" \
+# +	 LANG="$${LANG:-C.UTF-8}" \
+# +	 documenta api "$(LIB_DIR)/srfi-153.scm" --destination "$(DOC_OUT)"
+# +	@echo "✓ API docs written to $(DOC_OUT)"
+# +```
+# +
+# +Usage:
+# +
+# +```bash
+# +make documenta
+# +```
+# +
+# +# Quick checklist
+# +
+# +* ✅ Your library is pure **R6RS** (`srfi-153.sls`).
+# +* ✅ Create `.scm` alias for Guile’s module resolver: `srfi-153.scm`.
+# +* ✅ Export **Akku** SRFIs on `GUILE_LOAD_PATH` and `GUILE_LOAD_COMPILED_PATH`.
+# +* ✅ Add **shims** for each SRFI `:NNN` you import so `(srfi srfi-NNN)` resolves.
+# +* ✅ (Optional) `rm -rf ~/.cache/guile/ccache` after changing resolver setup.
+# +
+# +That’s the whole story: two parallel worlds (R6RS vs Guile modules). Documentá lives in the Guile-module world, so we bridge it with tiny shims and keep your code blissfully R6RS.
+# +
+# + -->
+# diff --git a/srfi_153/srfi-153.scm b/srfi_153/srfi-153.scm
+# new file mode 120000
+# index 0000000..c2e4a83
+# --- /dev/null
+# +++ b/srfi_153/srfi-153.scm
+# @@ -0,0 +1 @@
+# +srfi-153.sls
+# \ No newline at end of file
+# diff --git a/srfi_153/srfi-153.sls b/srfi_153/srfi-153.sls
+# index add5c96..107a5ed 100644
+# --- a/srfi_153/srfi-153.sls
+# +++ b/srfi_153/srfi-153.sls
+# @@ -1,56 +1,8 @@
+#  ;; -*- mode: scheme; coding: utf-8 -*-
+#  #!r6rs
+#  (library (srfi-153)
+# -         (export
+# -          hello
+# -          oset
+# -          make-oset
+# -; list-oset
+# -; list-oset/ordered
+# -; oset
+# -; oset-accumulate
+# -; oset-adjoin
+# -; oset-adjoin/replace
+# -; oset-any
+# -; oset-catenate
+# -          oset-contains?
+# -; oset-delete
+# -; oset-delete-all
+# -; oset-difference
+# -; oset-disjoint
+# -; oset-element-comparator
+# -; oset-element-predecessor
+# -; oset-element-successor
+# -; oset-empty
+# -; oset-every
+# -; oset-filter
+# -; oset-find
+# -; oset-fold
+# -; oset-fold/reverse
+# -; oset-for-each
+# -; oset-intersection
+# -; oset-list
+# -; oset-map
+# -; oset-map/monotone
+# -; oset-max-element
+# -; oset-member
+# -; oset-min-element
+# -; oset/ordered
+# -; oset-partition
+# -; oset-pop
+# -; oset-pop/reverse
+# -; oset-range
+# -; oset-remove
+# -; osets
+# -; oset-size
+# -; oset-split
+# -; oset-unfold
+# -; oset-unfold/ordered
+# -; oset-union
+# -; oset-xor
+# -; set
+# -; sets
+# -          )
+# -         (import (rnrs (6)) (only (chezscheme) include) (srfi :128) (srfi :64)) ; not (rnrs include)
+# -         (include "hello.sls") ; plain forms (no #!r6rs)
+# -         (include "oset.sls"))
+# +  (export hello)
+# +  (import (rnrs (6)) (srfi :128) (srfi :64))
+# +
+# +  (define (hello whom)
+# +    (string-append "Hello " whom "!")))
+# ```
+
+# vim: set filetype=sh fileformat=unix nowrap:
