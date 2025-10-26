@@ -31,6 +31,7 @@ AKKU_RUN ?= cd ./srfi_153 && .akku/env $(SCHEME)
 
 .PHONY: all dev up down run shell build deps check test format format_yaml format_json
 
+# Core actions. --- {{{
 
 all: dev check build test format
 
@@ -132,3 +133,20 @@ format_scheme:
             '
 
 #  --- }}}
+
+# `documenta` actions. --- {{{
+
+# --- Documentá --------------------------------------------------------------
+
+documenta:
+	set -x ; GUILE_LOAD_PATH="$(ROOT_DIR)/srfi_153:$(ROOT_DIR)/srfi_153/.akku/lib" \
+	 GUILE_LOAD_COMPILED_PATH="$(ROOT_DIR)/srfi_153/.akku/lib" \
+	 LANG="$${LANG:-C.UTF-8}" \
+	 documenta api "$(ROOT_DIR)/srfi_153/srfi-153.sls" --destination "$(ROOT_DIR)/doc/api"
+	@echo "✓ API docs written to $(ROOT_DIR)/doc/api"
+
+#  --- }}}
+
+.FORCE:
+
+# vim: set filetype=make fileformat=unix nowrap spell spelllang=en,cdenglish01: 
