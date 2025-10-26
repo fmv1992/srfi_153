@@ -9,6 +9,7 @@
 !.gitignore
 !.gitkeep
 !*.hrl
+!LICENSE
 !makefile
 !*.md
 !*.properties
@@ -20,8 +21,21 @@
 !*.sh
 !*.sql
 !*.src
+!*.texi
 # !*.txt
 !*.vim
+
+!other/bin/
+
+# Lisp specific files and patterns. --- {{{
+
+!Akku.lock
+!Akku.manifest
+!*.scm
+!*.sls
+!*.sps
+
+# --- }}}
 
 # Git files.
 !post-checkout
@@ -31,8 +45,6 @@
 # `gnu_make_api` files.
 !deleted
 !official
-
-# etc...
 
 # ...even if they are in subdirectories
 !*/
