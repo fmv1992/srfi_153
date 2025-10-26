@@ -47,7 +47,11 @@ cp -rf ${curdir} .
 cd ./srfi_153
 
 export GUILE_LOAD_PATH="$PWD/srfi_153:$PWD/srfi_153/.akku/lib"
+export GUILE_LOAD_COMPILED_PATH="$PWD/srfi_153/.akku/lib"
+export LANG="${LANG:-C.UTF-8}"
 
+ln -sf srfi-128.guile.sls srfi_153/.akku/lib/srfi/:128.sls
+ln -sf srfi-64.guile.sls srfi_153/.akku/lib/srfi/:64.sls
 ln -sf srfi-153.sls srfi_153/srfi-153.scm
 
 documenta api "$PWD/srfi_153/srfi-153.scm" --destination "$PWD/doc/api"
